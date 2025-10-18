@@ -1,0 +1,116 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "form-submit",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f96b2095-6bac-444e-837f-c9bf119c991d",
+      "name": "Webhook",
+      "webhookId": "dd465c38-55d2-44fb-a79d-05e5a4943ce3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dbc5c5ac-f178-4cdd-af66-db120166e9c4",
+              "name": "name",
+              "value": "={{ $json.body.name }}",
+              "type": "string"
+            },
+            {
+              "id": "b85ca728-1307-4a04-8617-3e8cfdb509f4",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "9529e420-dbc0-4c4d-a49b-78d080ce776c",
+              "name": "message",
+              "value": "={{ $json.body.message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7d07df5c-4656-45e7-9ee8-7d65df701118",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "fromEmail": "sohilaabdelhamid2004@gmail.com",
+        "toEmail": "sohilaabdelhamid2004@gmail.com",
+        "subject": "test from n8n",
+        "html": "<h4>hello n8n<h4>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "4cd2fdca-f246-4e63-8ff6-9a52ce10ffe9",
+      "name": "Send email",
+      "webhookId": "ad2e7318-2983-473d-ae2c-ff125869f8e6",
+      "credentials": {
+        "smtp": {
+          "id": "tzwCVmc11s0nnEeL",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Send email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aba4ae32-baa3-4007-9e78-b8321f2f1713",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4d8abe0e8357c4837c910986c6da5126f6f968a96d0387f2c8b90c989cdf3c95"
+  },
+  "id": "MHJQmn9QSGgZdu8Q",
+  "tags": []
+}
